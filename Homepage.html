@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title >Homepage</title>
+    <link rel="stylesheet" href="homepage-design.css">
+    <script src="https://unpkg.com/qr-scanner/qr-scanner.min.js"></script>
+</head>
+<body>
+    <div class="component">
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="Homepage.html" id="logo">
+          <img src="res/blacknobackground-removebg-preview.png" alt="App Logo" class="logo">
+            </a>
+          <span class="app-name" data-translate="al">Aarogya Lekha</span>
+          
+        </div>
+        <div class="navbar-right">
+      
+          
+          <div class="profile-container">
+            <div class="hospital-name" id="hospital-name"></div>
+            <img src="res/userprofile.png" alt="Profile" class="profile-logo" id="profile-logo">
+            <div class="dropdown1" id="profile-dropdown">
+                <div class="dropdown-data" id="dropdown-data">
+                    <a href="examplelogin.html" id="logout-link">Logout</a>
+                </div>
+            </div>
+        </div>
+          </div> 
+        </div>
+      </nav>
+       <!-- Sidebar -->
+       <div class="sidebar" id="sidebar">
+        <ul class="nav-links">
+            
+            <li data-page="patient-id">
+                <img src="res/identification-card.png" alt="Patient ID Icon"> <span>Patient ID</span>
+            </li>
+            <li data-page="registration">
+                <img src="res/registration.png" alt="Registration Icon"> <span>Patient Registration</span>
+            </li>
+            <li data-page="profile">
+                <img src="res/user.png" alt="Profile Icon"> <span>Profile</span>
+            </li>
+            <li data-page="faq">
+                <img src="res/faq.png" alt="FAQ Icon"> <span>FAQ</span>
+            </li>
+            <li onclick="redirectToPage('contact-us.html')">
+                <img src="res/contact-us.png" alt="Contact Icon"> <span>Contact Us</span>
+            </li>
+            <li onclick="redirectToPage('about-us.html')">
+                <img src="res/support.png" alt="About Icon"> <span>About Us</span>
+            </li>
+            <!-- Theme Toggle Button added to the sidebar -->
+        <li class="dark-mode-toggle">
+            <img src="res/dark-mode.png" alt="darkmode-icon">
+          <span>Dark Mode</span>
+          <label class="switch">
+              <input type="checkbox" id="darkModeToggle">
+              <span class="slider"></span>
+          </label>
+      </li>
+      <li class="languageselector">
+        <div class="language-dropdown">
+          <button class="language-btn" id="language-btn">
+              Choose Language
+          </button>
+          <div class="language-options" id="language-options">
+            <a href="#" data-lang="en">🇬🇧 English</a>
+            <a href="#" data-lang="hi">🇮🇳 हिंदी</a>
+            <a href="#" data-lang="mr">🇮🇳 मराठी</a>
+            
+          </div>
+        </div>
+      </li>
+        </ul>
+    </div>
+   
+        </div>
+        
+
+          
+        </div>
+        <div id="patient-id" class="page active"> 
+            <div class="patient-id-container">
+                <h1>Fetching Patient Data</h1>
+                <form id="patient-id-form" class="patient-id-form" onsubmit="return searchPatient(event)">
+                    <label for="patient-id-input" >Enter Patient ID</label>
+                    <input type="text" id="patient-id-input" name="patient-id-input" placeholder="Enter Patient ID"pattern="\d{10}" title="10 digits only" maxlength="10" required onkeypress="return isNumberKey(event)" >
+                    <button type="button" id="scanQR">📷 Scan QR Code</button>
+                    <button type="submit"  >Search</button>
+
+                </form>
+            </div> 
+        </div>
+       <!-- QR Scanner Popup (Initially Hidden) -->
+<div id="qrScannerPopup" class="popup" style="display: none;">
+    <div class="popup-content">
+        <h2>Scan QR Code</h2>
+        <video id="qrVideo" autoplay></video>
+        <button id="closeQRScanner">Close</button>
+    </div>
+</div>
+   
+        <div id="registration" class="page"> 
+            <div id="registration-container">
+                
+                <div id="registration-form-container" class="registration-form-container">
+                <form id="registration-form" >
+                    <h2>Patient Registration</h2>
+                    <br>
+                    <!-- Display Auto-Generated Patient ID -->
+        <label for="patient-id-display">Patient ID (Auto-Generated):</label>
+        <input type="text" id="patient-id-display" readonly> <!-- Read-only input -->
+        <label for="qrcode">Generate QR Code:</label>
+                <button type="button" id="generateQR">Generate QR Code</button>
+                
+                <div id="qrPopup" class="qr-popup" style="display: none;">
+                    <div class="qr-popup-content">
+                        <span  class="close" id="closeQRPopup">&times;</span>
+                        <h3>Patient QR Code</h3>
+                        <div id="qrcode"></div>
+                    </div>
+                </div>
+                    <label for="patient-name-input">Enter Patient Name:</label>
+                    <input type="text" id="patient-name-input" name="patient-name-input" placeholder="Enter Patient Name">
+                    <label for="bloodGroup">Gender:</label>
+                    <div id="bloodgGroupcontainer">
+                        <select id="gender">
+                            <option value="1">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob">
+                    <label for="patient-age-input">Age:</label>
+    <div class="age-picker">
+        <input type="text" id="patient-age-input" name="patient-age-input" >
+       
+    </div>
+
+                    
+                    <label for="aaddress" >Address</label>
+                    <textarea id="aaddress" name="aaddress" rows="4"  placeholder="Enter your address"></textarea>
+                    <label for="patient-number-input">Contact Number</label>
+                    <input type="text" id="patient-number-input" name="patient-number-input" placeholder="Enter Contact Number"pattern="\d{10}" title="10 digits only" maxlength="10" required onkeypress="return isNumberKey(event)" >
+                    <label for="patient-secondarynumber-input">Secondary Contact Number</label>
+                    <input type="text" id="patient-secondarynumber-input" name="patient-secondarynumber-input" placeholder="Enter Secondary Contact Number"pattern="\d{10}" title="10 digits only" maxlength="10" required onkeypress="return isNumberKey(event)" >
+                    <label for="bloodGroup">Blood Group:</label>
+                    <div id="bloodgGroupcontainer">
+                        <select id="bloodGroup">
+                            <option value="1">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <label for="aadhar-num-input" data-translate="hid">Enter your Aadhar Number:</label>
+                <input type="text" id="aadhar-num-input" name="aadhar-num-input" placeholder="Enter your Aadhar Number" pattern="\d{12}" title="12 digits only" maxlength="12" required onkeypress="return isNumberKey(event)" >
+                        
+                 <!-- 🔒 Hidden Field for Auto-Generated Password -->
+        <input type="hidden" id="patient-password" name="patient-password">
+                <label for="profilePhoto">Upload profile photo:</label>
+                <input type="file" id="profilePhoto" accept="image/*">
+                
+                <p id="error" style="color: red;"></p>
+                
+        
+                        <br><br>
+                        <button id="uploadButton" onclick="uploadToCloudinary()"   type="submit">Register</button>
+                        <p id="uploadStatus"></p>
+                        
+
+                </form>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div id="profile" class="page "> 
+            <div class="outside-container">
+                <h2>Profile</h2>
+                <div class="profile-grid">
+                    <div class="profile-info">
+                        <label for="hospitalName">Hospital Name:</label>
+                        <input type="text" id="hospitalName" readonly>
+                    </div>
+                    <div class="profile-info">
+                        <label for="hospitalID">Hospital ID:</label>
+                        <input type="text" id="hospitalID" readonly>
+                    </div>
+                    <div class="profile-info">
+                        <label for="pemail">Email:</label>
+                        <input type="email" id="pemail" readonly>
+                    </div>
+                    <div class="profile-info">
+                        <label for="pstate">State:</label>
+                        <input type="text" id="pstate" readonly>
+                    </div>
+                    <div class="profile-info">
+                        <label for="pcity">City:</label>
+                        <input type="text" id="pcity" readonly>
+                    </div>
+                    <div class="profile-info">
+                        <label for="paddress">Address:</label>
+                        <input type="text" id="paddress" readonly>
+                    </div>
+                </div>
+    
+                <button class="edit-btn" onclick="enableEditing()">Edit</button>
+                <button class="save-btn" onclick="saveChanges()" style="display: none;">Save</button>
+            </div>
+        </div>
+        <div id="faq" class="page"> <h1>Frequently Asked Questions</h1> </div>
+    </div>
+
+       
+      </nav>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+      <script type="module" src="homepage-script.js">
+
+      </script>
+
+
+    </body>
+    </html>
